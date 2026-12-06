@@ -163,3 +163,49 @@ if(endMark){ new IntersectionObserver(function(entries){ entries.forEach(functio
     }
   }).catch(function(){});
 })();
+
+/* Tap to expand — any figure[data-expand] opens full screen (rotate, pinch-zoom, close).
+   a2 brief 101, 5 Dec 2026 (Ren's ask via a6). Graphs open at full size (desktop image), tables at full width. */
+(function(){
+  var figs = document.querySelectorAll('figure[data-expand]');
+  if(!figs.length) return;
+  var box = null, lastFocus = null;
+  function close(){
+    if(!box) return;
+    box.remove(); box = null;
+    document.documentElement.classList.remove('rr-zoom-open');
+    if(lastFocus) lastFocus.focus();
+  }
+  function open(fig){
+    if(box) return;
+    lastFocus = fig;
+    box = document.createElement('div');
+    box.className = 'rr-zoom'; box.setAttribute('role','dialog'); box.setAttribute('aria-modal','true');
+    var label = (fig.querySelector('.t-title') || {}).textContent || 'Figure';
+    box.setAttribute('aria-label', label);
+    var c = fig.cloneNode(true);
+    c.removeAttribute('data-expand'); c.removeAttribute('id'); c.removeAttribute('tabindex'); c.removeAttribute('role');
+    [].forEach.call(c.querySelectorAll('picture source'), function(s){ s.remove(); });
+    [].forEach.call(c.querySelectorAll('img'), function(i){ i.removeAttribute('loading'); });
+    var hint = document.createElement('div'); hint.className = 'rr-zoom-hint'; hint.textContent = 'Rotate or pinch to zoom';
+    var btn = document.createElement('button'); btn.className = 'rr-zoom-close'; btn.type = 'button';
+    btn.setAttribute('aria-label','Close'); btn.innerHTML = '&times;';
+    btn.addEventListener('click', close);
+    box.appendChild(hint); box.appendChild(btn); box.appendChild(c);
+    document.body.appendChild(box);
+    document.documentElement.classList.add('rr-zoom-open');
+    btn.focus();
+    if(typeof gtag === 'function') gtag('event','figure_expand',{ figure: label.slice(0,100) });
+  }
+  [].forEach.call(figs, function(fig){
+    fig.setAttribute('tabindex','0'); fig.setAttribute('role','button');
+    fig.setAttribute('aria-label', 'Expand: ' + ((fig.querySelector('.t-title') || {}).textContent || 'figure'));
+    fig.addEventListener('click', function(e){
+      var t = fig.querySelector('.t-scroll');
+      if(t && t.scrollWidth > t.clientWidth + 2 && e.target.closest && e.target.closest('.t-scroll') && window.getSelection && String(window.getSelection())) return;
+      open(fig);
+    });
+    fig.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(fig); } });
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') close(); });
+})();
