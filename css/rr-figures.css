@@ -88,17 +88,35 @@ html.rr-zoom-open,html.rr-zoom-open body{overflow:hidden}
 
 /* ── No side-scroll (Ren, 6 Dec 2026 09:04) — a2 ── */
 .t-unit{font-family:var(--font-mono);font-size:.64rem;letter-spacing:.06em;color:var(--ink-muted);margin:0 0 .5rem;line-height:1.5}
-/* Table 1 — one block per measure: label, the six years, then the two changes */
-.t1-stack{table-layout:fixed;width:100%}
-.t1-stack thead th{text-align:right;border-bottom:1px solid var(--blue);padding:.25rem .3rem .4rem}
-.t1-stack thead th.sh{background:#E9E5DC}
-.t1-stack tr.m-lab td{background:transparent;border-bottom:0;padding:.8rem .3rem .25rem;font-size:.95rem}
-.t1-stack tr.m-lab td span{display:inline;margin-left:.35rem}
-.t1-stack tr.m-val td{border-bottom:0;padding:.35rem .3rem;text-align:right}
-.t1-stack tr.m-chg td{padding:.3rem .3rem .55rem;font-size:.78rem;color:var(--ink-mid);border-bottom:1px solid #E4E0D7;white-space:normal;line-height:1.35}
-.t1-stack tr.m-chg .cl{display:block;font-family:var(--font-mono);font-size:.62rem;letter-spacing:.05em;color:var(--ink-muted)}
-.t1-stack tr.m-chg .cv{font-family:var(--font-mono);font-size:.88rem}
-.t1-stack tr.m-chg .cv .key{color:var(--red);font-weight:500}
+/* Table 1 — a6's layout kept, blue borders removed, fits the column at every width (Ren, 6 Dec 2026 09:12) */
+.t1-fit .t-wrap{border-left:0;padding:.6rem .3rem .5rem}
+.t1-fit td.n{font-size:.82rem}
+.t1-fit th{font-size:.7rem}
+.t1-fit .t-scroll{overflow:visible}
+.t1-fit table{table-layout:fixed;width:100%}
+.t1-fit th{border-bottom:1px solid #D9D5CC;white-space:normal;text-align:right;padding-left:.2rem;padding-right:.2rem}
+.t1-fit th:first-child{text-align:left;width:27%}
+.t1-fit th.span{text-align:left;white-space:normal}
+.t1-fit td.n{padding-left:.2rem;padding-right:.2rem}
+.t1-fit td.lab,.t1-fit th:first-child{position:static;box-shadow:none;min-width:0;max-width:none}
+.t1-fit .gap{border-left:6px solid #F4F2EE}
+.t1-fit th:first-child{width:23%}
+.t1-fit thead tr:first-child th.span{width:23%}
+.t1-stack,.t1-stack-unit{display:none}
+/* phones: the stacked version of the same table */
+@media (max-width:600px){
+  .t1-fit .t-scroll{display:none}
+  .t1-stack{display:table;table-layout:fixed;width:100%}
+  .t1-stack-unit{display:block;margin:.5rem 0 0}
+  .t1-stack thead th{text-align:right;border-bottom:1px solid #D9D5CC;padding:.25rem .15rem .4rem;font-size:.74rem}
+  .t1-stack thead th.sh{background:#E9E5DC}
+  .t1-stack tr.m-lab td{background:transparent;border-bottom:0;padding:.8rem .3rem .25rem;font-size:.95rem}
+  .t1-stack tr.m-lab td span{display:inline;margin-left:.35rem}
+  .t1-stack tr.m-val td{border-bottom:0;padding:.35rem .15rem;text-align:right;font-size:.74rem}
+  .t1-stack tr.m-chg td{padding:.3rem .3rem .55rem;font-size:.78rem;color:var(--ink-mid);border-bottom:1px solid #E4E0D7;white-space:normal;line-height:1.35}
+  .t1-stack tr.m-chg .cl{display:block;font-family:var(--font-mono);font-size:.62rem;letter-spacing:.05em;color:var(--ink-muted)}
+  .t1-stack tr.m-chg .cv{font-family:var(--font-mono);font-size:.88rem}
+}
 /* Tables 4 + 5 — fixed layout, type under the group name, fits the text column at every width */
 .t-fit .t-scroll{overflow:visible}
 .t-fit table{table-layout:fixed;width:100%;min-width:0}
